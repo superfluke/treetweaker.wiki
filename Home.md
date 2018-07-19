@@ -1,0 +1,75 @@
+Welcome to the treetweaker wiki!
+## Basic Script Structure
+```
+import mods.treetweaker.TreeFactory;
+
+var newtree = TreeFactory.createTree("fluke_tree"); //create a new tree named 'fluke_tree'
+newtree.setTreeType("SPRUCE"); //set which type of tree shape to generate as
+newtree.setLog("minecraft:wool:3"); //set optional fields such what log and leaf blocks to use
+newtree.setLeaf("minecraft:melon_block"); //blocks are passed in as a string with optional metadata
+newtree.register(); //register tree to add to worldgen
+```
+
+## Fields
+
+| Name | Type | Required | Default Value | Notes |
+| --- | --- | --- | --- | --- |
+| treeName | String | Yes |   |  Tree name is passed in the initial createTree("name") function |
+| treeType | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA |
+| log | String | No | minecraft:log | The block the trunk of the tree is made of |
+| leaf | String | No | minecraft:leaves | The block the tree leaves are made of |
+| minTreeHeight | int | No | 5 | The minimum height of the tree |
+| generationFrequency | int | No | 5 | Used to control how often a tree generates, successfully spawning at a rate of 1 in N attempts |
+| extraTreeHeight | int | No | 3 | Extra height randomly added when tree generates |
+| extraThick | boolean | No | false | Makes tree trunk generate as 2x2 thick. Only valid on LARGE_OAK, PINE, and SPRUCE trees |
+| spawnBiome | String | No | null | Specific biome to generate in. If not set, tree will generate in all biomes that normally contain trees |
+| validBaseBlock | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
+
+## Examples
+```
+var oak = TreeFactory.createTree("oak");
+oak.setTreeType("OAK");
+oak.setLog("minecraft:wool:6");
+oak.setLeaf("minecraft:stained_glass:2");
+oak.minTreeHeight = 2;
+oak.extraTreeHeight = 8; //add more variation to tree height
+oak.generationFrequency = 6; //make tree less frequent
+oak.register();
+```
+
+```
+var jungle = TreeFactory.createTree("jungle");
+jungle.setTreeType("JUNGLE");
+jungle.setLog("minecraft:bone_block");
+jungle.setLeaf("minecraft:brown_mushroom_block");
+jungle.setGenFrequency(7);
+jungle.setMinHeight(10); //make minimum tree size larger
+jungle.register();
+```
+
+```
+var deserttree = TreeFactory.createTree("hawt");
+deserttree.setTreeType("SPRUCE");
+deserttree.setLeaf("minecraft:black_glazed_terracotta");
+deserttree.setLog("minecraft:red_sandstone");
+deserttree.setGenFrequency(4);
+deserttree.setMinHeight(9);
+deserttree.setExtraHeight(9);
+deserttree.extraThick = true; //will turn this into LARGE_SPRUCE
+deserttree.setGenBiome("minecraft:desert"); //only generates in the desert
+deserttree.setBaseBlock("minecraft:sand"); //will only generate on sand blocks
+deserttree.register();
+```
+
+```
+var largeoak = TreeFactory.createTree("largeoak");
+largeoak.setTreeType("LARGE_OAK");
+largeoak.setLog("minecraft:wool:3");
+largeoak.setLeaf("minecraft:melon_block");
+largeoak.extraTreeHeight = 6;
+largeoak.minTreeHeight = 15;
+largeoak.generationFrequency = 8;
+largeoak.extraThick = true; //will make trunk 2x2
+largeoak.register();
+```
+
