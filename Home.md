@@ -37,6 +37,9 @@ oak.extraTreeHeight = 8; //add more variation to tree height
 oak.generationFrequency = 6; //make tree less frequent
 oak.register();
 ```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/oak.png)
+
+***
 
 ```
 var jungle = TreeFactory.createTree("jungle");
@@ -47,6 +50,9 @@ jungle.setGenFrequency(7);
 jungle.setMinHeight(10); //make minimum tree size larger
 jungle.register();
 ```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/jungle.png)
+
+***
 
 ```
 var deserttree = TreeFactory.createTree("hawt");
@@ -61,6 +67,9 @@ deserttree.setGenBiome("minecraft:desert"); //only generates in the desert
 deserttree.setBaseBlock("minecraft:sand"); //will only generate on sand blocks
 deserttree.register();
 ```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/deserttree.png)
+
+***
 
 ```
 var largeoak = TreeFactory.createTree("largeoak");
@@ -73,6 +82,9 @@ largeoak.generationFrequency = 8;
 largeoak.extraThick = true; //will make trunk 2x2
 largeoak.register();
 ```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/largeoak.png)
+
+***
 
 ```
 var rocktree = TreeFactory.createTree("rocktree"); 
@@ -84,3 +96,4 @@ rocktree.setGenBiomeByTag("MOUNTAIN");
 rocktree.setBaseBlock("minecraft:stone"); 
 rocktree.register(); 
 ```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/rocktree%20.png)
