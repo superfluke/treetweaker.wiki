@@ -22,7 +22,8 @@ newtree.register(); //register tree to add to worldgen
 | generationFrequency | int | No | 5 | Used to control how often a tree generates, successfully spawning at a rate of 1 in N attempts |
 | extraTreeHeight | int | No | 3 | Extra height randomly added when tree generates |
 | extraThick | boolean | No | false | Makes tree trunk generate as 2x2 thick. Only valid on LARGE_OAK, PINE, and SPRUCE trees |
-| spawnBiome | String | No | null | Specific biome to generate in. If not set, tree will generate in all biomes that normally contain trees |
+| spawnBiome | String | No | null | Specific biome to generate in, ignoring typical biome tree rules. If not set, tree will generate in all biomes that normally contain trees |
+| spawnBiomeType | String | No | null | Biome tag tree can generate in (HOT, SWAMP, SNOWY...), ignoring typical biome tree rules . Will not function unless spawnBiome is null. |
 | validBaseBlock | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
 
 ## Examples
@@ -73,3 +74,14 @@ largeoak.extraThick = true; //will make trunk 2x2
 largeoak.register();
 ```
 
+```
+var rocktree = TreeFactory.createTree("rocktree"); 
+rocktree.setLog("minecraft:purpur_block"); 
+rocktree.setLeaf("minecraft:packed_ice"); 
+rocktree.setTreeType("ACACIA"); 
+rocktree.setMinHeight(3); 
+rocktree.setGenBiomeByTag("MOUNTAIN"); 
+-
+rocktree.setBaseBlock("minecraft:stone"); 
+rocktree.register(); 
+```
