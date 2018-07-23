@@ -15,7 +15,7 @@ newtree.register(); //register tree to add to worldgen
 | Name | Type | Required | Default Value | Notes |
 | --- | --- | --- | --- | --- |
 | treeName | String | Yes |   |  Tree name is passed in the initial createTree("name") function |
-| treeType | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA |
+| treeType | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA, RED_MUSHROOM, BROWN_MUSHROOM |
 | log | String | No | minecraft:log | The block the trunk of the tree is made of |
 | leaf | String | No | minecraft:leaves | The block the tree leaves are made of |
 | minTreeHeight | int | No | 5 | The minimum height of the tree |
@@ -25,8 +25,17 @@ newtree.register(); //register tree to add to worldgen
 | spawnBiome | String | No | null | Specific biome to generate in, ignoring typical biome tree rules. If not set, tree will generate in all biomes that normally contain trees |
 | spawnBiomeType | String | No | null | Biome tag tree can generate in (HOT, SWAMP, SNOWY...), ignoring typical biome tree rules . Will not function unless spawnBiome is null. |
 | validBaseBlock | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
+| dimensionWhitelist | int or int[] | No | null | Either single int or array of ints listing dimension IDs the tree may generate in. If null, may generate in any dimension |
 
 ## Examples
+### Remember to import
+The first line of your tree script should contain the import line
+```
+import mods.treetweaker.TreeFactory;
+```
+
+***
+
 ```
 var oak = TreeFactory.createTree("oak");
 oak.setTreeType("OAK");
@@ -97,3 +106,18 @@ rocktree.setBaseBlock("minecraft:stone");
 rocktree.register(); 
 ```
 ![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/rocktree%20.png)
+
+***
+
+```
+var redmush = TreeFactory.createTree("redmushroom");
+redmush.setTreeType("RED_MUSHROOM");
+redmush.setLeaf("minecraft:glowstone");
+redmush.setLog("minecraft:stained_hardened_clay:4");
+redmush.setGenFrequency(4);
+redmush.setMinHeight(9);
+redmush.setExtraHeight(9);
+redmush.setDimWhitelist([0,1,2,3,4,5,6,7,8,9]); //list of dim IDs ok to generate in, still follows biome rules and needs dirt
+redmush.register();
+```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/redshroom.png)
