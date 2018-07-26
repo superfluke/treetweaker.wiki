@@ -121,3 +121,19 @@ redmush.setDimWhitelist([0,1,2,3,4,5,6,7,8,9]); //list of dim IDs ok to generate
 redmush.register();
 ```
 ![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/redshroom.png)
+
+***
+
+```
+var nethertree = TreeFactory.createTree("quartzmushroom");
+nethertree.setTreeType("RED_MUSHROOM");
+nethertree.setLeaf("minecraft:quartz_block");
+nethertree.setLog("minecraft:obsidian");
+nethertree.setMinHeight(6);
+nethertree.setExtraHeight(5);
+nethertree.setBaseBlock("minecraft:netherrack");
+nethertree.setGenBiome("minecraft:hell");
+nethertree.setDimWhitelist(-1);
+nethertree.register();
+```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/nethershroom.png)
