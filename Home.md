@@ -20,6 +20,7 @@ newtree.register(); //register tree to add to worldgen
 | leaf | String | No | minecraft:leaves | The block the tree leaves are made of |
 | minTreeHeight | int | No | 5 | The minimum height of the tree |
 | generationFrequency | int | No | 5 | Used to control how often a tree generates, successfully spawning at a rate of 1 in N attempts |
+| generationAttempts| int | No | 1 | How many trees should try to spawn during a successful generation attempt. Can be used to make clusters of trees |
 | extraTreeHeight | int | No | 3 | Extra height randomly added when tree generates |
 | extraThick | boolean | No | false | Makes tree trunk generate as 2x2 thick. Only valid on LARGE_OAK, PINE, and SPRUCE trees |
 | spawnBiome | String | No | null | Specific biome to generate in, ignoring typical biome tree rules. If not set, tree will generate in all biomes that normally contain trees |
@@ -137,3 +138,19 @@ nethertree.setDimWhitelist(-1);
 nethertree.register();
 ```
 ![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/nethershroom.png)
+
+***
+
+```
+var clustertree = TreeFactory.createTree("slimy");
+clustertree.setTreeType("ACACIA");
+clustertree.setLog("minecraft:sponge");
+clustertree.setLeaf("minecraft:slime");
+clustertree.setMinHeight(5);
+clustertree.setExtraHeight(7);
+clustertree.setGenFrequency(8); //spawns less frequently than normal
+clustertree.setGenAttempts(5); //tries creating tree 5 times, making clusters of trees
+clustertree.register();
+```
+
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/cluster.png)
