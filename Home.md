@@ -15,7 +15,7 @@ newtree.register(); //register tree to add to worldgen
 | Name | Type | Required | Default Value | Notes |
 | --- | --- | --- | --- | --- |
 | treeName | String | Yes |   |  Tree name is passed in the initial createTree("name") function |
-| treeType | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA, RED_MUSHROOM, BROWN_MUSHROOM |
+| treeType | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA, RED_MUSHROOM, BROWN_MUSHROOM, BRAIDED |
 | log | String | No | minecraft:log | The block the trunk of the tree is made of |
 | leaf | String | No | minecraft:leaves | The block the tree leaves are made of |
 | minTreeHeight | int | No | 5 | The minimum height of the tree |
@@ -152,5 +152,20 @@ clustertree.setGenFrequency(8); //spawns less frequently than normal
 clustertree.setGenAttempts(5); //tries creating tree 5 times, making clusters of trees
 clustertree.register();
 ```
-
 ![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/cluster.png)
+
+***
+
+```
+//Due to the sheer size of this lad, it can be slow to generate
+//Don't over use very tall versions of this
+var helix = TreeFactory.createTree("swirlyTree");
+helix.setTreeType("BRAIDED");
+helix.setLog("minecraft:log:1");
+helix.setLeaf("minecraft:leaves:3");
+helix.setMinHeight(17); //this tree is meant to be tall
+helix.setExtraHeight(17);
+helix.setGenFrequency(8); //make it not so frequent 
+helix.register();
+```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/braided.png)
