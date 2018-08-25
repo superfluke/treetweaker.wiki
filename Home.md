@@ -15,14 +15,14 @@ newtree.register(); //register tree to add to worldgen
 | Name | Type | Required | Default Value | Notes |
 | --- | --- | --- | --- | --- |
 | treeName | String | Yes |   |  Tree name is passed in the initial createTree("name") function |
-| treeType | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA, RED_MUSHROOM, BROWN_MUSHROOM, BRAIDED |
+| treeType | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, LARGE_CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA, RED_MUSHROOM, BROWN_MUSHROOM, BRAIDED, PALM |
 | log | String | No | minecraft:log | The block the trunk of the tree is made of |
 | leaf | String | No | minecraft:leaves | The block the tree leaves are made of |
 | minTreeHeight | int | No | 5 | The minimum height of the tree |
 | generationFrequency | int | No | 5 | Used to control how often a tree generates, successfully spawning at a rate of 1 in N attempts |
 | generationAttempts| int | No | 1 | How many trees should try to spawn during a successful generation attempt. Can be used to make clusters of trees |
 | extraTreeHeight | int | No | 3 | Extra height randomly added when tree generates |
-| extraThick | boolean | No | false | Makes tree trunk generate as 2x2 thick. Only valid on LARGE_OAK, PINE, and SPRUCE trees |
+| extraThick | boolean | No | false | Makes tree trunk generate as 2x2 thick. Only valid on LARGE_OAK, PINE, CANOPY, and SPRUCE trees |
 | spawnBiome | String | No | null | Specific biome to generate in, ignoring typical biome tree rules. If not set, tree will generate in all biomes that normally contain trees |
 | spawnBiomeType | String | No | null | Biome tag tree can generate in (HOT, SWAMP, SNOWY...), ignoring typical biome tree rules . Will not function unless spawnBiome is null. |
 | validBaseBlock | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
@@ -169,3 +169,29 @@ helix.setGenFrequency(8); //make it not so frequent
 helix.register();
 ```
 ![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/braided.png)
+
+***
+
+```
+var palmy = TreeFactory.createTree("palmy");
+palmy.setTreeType("PALM");
+palmy.setLog("minecraft:planks:3");
+palmy.setLeaf("minecraft:leaves:3");
+palmy.setBaseBlock("minecraft:sand"); 
+palmy.setGenBiome("minecraft:beaches");
+palmy.register();
+```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/palm.png)
+
+***
+
+```
+var tallcanopy = TreeFactory.createTree("bigcanopyboi");
+tallcanopy.setTreeType("LARGE_CANOPY");
+tallcanopy.setLog("minecraft:stained_hardened_clay:12");
+tallcanopy.setLeaf("minecraft:stained_hardened_clay:5");
+tallcanopy.setMinHeight(9);
+tallcanopy.setExtraHeight(6);
+tallcanopy.register();
+```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/largecanopy.png)
