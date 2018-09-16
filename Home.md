@@ -25,7 +25,7 @@ newtree.register(); //register tree to add to worldgen
 | extraThick=false | boolean | No | false | Makes tree trunk generate as 2x2 thick. Only valid on LARGE_OAK, PINE, CANOPY, and SPRUCE trees |
 | setGenBiome("minecraft:plains") | String | No | null | Specific biome to generate in, ignoring typical biome tree rules. If not set, tree will generate in all biomes that normally contain trees |
 | setGenBiomeByTag("HOT") | String | No | null | Biome tag tree can generate in (HOT, SWAMP, SNOWY...), ignoring typical biome tree rules . Will not function unless spawnBiome is null. |
-| setBaseBlock("minecraft:grass") | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
+| setBaseBlock("minecraft:dirt") | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
 | setDimWhitelist(0) | int or int[] | No | null | Either single int or array of ints listing dimension IDs the tree may generate in. If null, may generate in any dimension |
 
 ## Examples
