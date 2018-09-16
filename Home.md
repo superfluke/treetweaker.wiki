@@ -12,21 +12,21 @@ newtree.register(); //register tree to add to worldgen
 
 ## Fields
 
-| Name | Type | Required | Default Value | Notes |
+| Field | Type | Required | Default Value | Notes |
 | --- | --- | --- | --- | --- |
-| treeName | String | Yes |   |  Tree name is passed in the initial createTree("name") function |
-| treeType | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, LARGE_CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA, RED_MUSHROOM, BROWN_MUSHROOM, BRAIDED, PALM |
-| log | String | No | minecraft:log | The block the trunk of the tree is made of |
-| leaf | String | No | minecraft:leaves | The block the tree leaves are made of |
-| minTreeHeight | int | No | 5 | The minimum height of the tree |
-| generationFrequency | int | No | 5 | Used to control how often a tree generates, successfully spawning at a rate of 1 in N attempts |
-| generationAttempts| int | No | 1 | How many trees should try to spawn during a successful generation attempt. Can be used to make clusters of trees |
-| extraTreeHeight | int | No | 3 | Extra height randomly added when tree generates |
-| extraThick | boolean | No | false | Makes tree trunk generate as 2x2 thick. Only valid on LARGE_OAK, PINE, CANOPY, and SPRUCE trees |
-| spawnBiome | String | No | null | Specific biome to generate in, ignoring typical biome tree rules. If not set, tree will generate in all biomes that normally contain trees |
-| spawnBiomeType | String | No | null | Biome tag tree can generate in (HOT, SWAMP, SNOWY...), ignoring typical biome tree rules . Will not function unless spawnBiome is null. |
-| validBaseBlock | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
-| dimensionWhitelist | int or int[] | No | null | Either single int or array of ints listing dimension IDs the tree may generate in. If null, may generate in any dimension |
+| createTree("name") | String | Yes |   |  Name used to identify tree in error logs |
+| setTreeType("OAK") | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, LARGE_CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA, RED_MUSHROOM, BROWN_MUSHROOM, BRAIDED, PALM |
+| setLog("minecraft:log") | String | No | minecraft:log | The block the trunk of the tree is made of |
+| setLeaf("minecraft:leaves") | String | No | minecraft:leaves | The block the tree leaves are made of |
+| setMinHeight(5) | int | No | 5 | The minimum height of the tree |
+| setExtraHeight(3) | int | No | 3 | Extra height randomly added when tree generates |
+| setGenFrequency(5) | int | No | 5 | Used to control how often a tree generates, successfully spawning at a rate of 1 in N attempts |
+| setGenAttempts(1)| int | No | 1 | How many trees should try to spawn during a successful generation attempt. Can be used to make clusters of trees |
+| extraThick=false | boolean | No | false | Makes tree trunk generate as 2x2 thick. Only valid on LARGE_OAK, PINE, CANOPY, and SPRUCE trees |
+| setGenBiome("minecraft:plains") | String | No | null | Specific biome to generate in, ignoring typical biome tree rules. If not set, tree will generate in all biomes that normally contain trees |
+| setGenBiomeByTag("HOT") | String | No | null | Biome tag tree can generate in (HOT, SWAMP, SNOWY...), ignoring typical biome tree rules . Will not function unless spawnBiome is null. |
+| setBaseBlock("minecraft:grass") | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
+| setDimWhitelist(0) | int or int[] | No | null | Either single int or array of ints listing dimension IDs the tree may generate in. If null, may generate in any dimension |
 
 ## Examples
 ### Remember to import
@@ -42,9 +42,9 @@ var oak = TreeFactory.createTree("oak");
 oak.setTreeType("OAK");
 oak.setLog("minecraft:wool:6");
 oak.setLeaf("minecraft:stained_glass:2");
-oak.minTreeHeight = 2;
-oak.extraTreeHeight = 8; //add more variation to tree height
-oak.generationFrequency = 6; //make tree less frequent
+oak.setMinHeight(2);
+oak.setExtraHeight(8); //add more variation to tree height
+oak.setGenFrequency(6); //make tree less frequent
 oak.register();
 ```
 ![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/oak.png)
