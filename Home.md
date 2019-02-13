@@ -28,7 +28,7 @@ newtree.register(); //register tree to add to worldgen
 | setGenBiomeByTag("HOT") | String | No | null | Biome tag tree can generate in (HOT, SWAMP, SNOWY...), ignoring typical biome tree rules . Will not function unless spawnBiome is null. |
 | setBaseBlock("minecraft:dirt") | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
 | setDimWhitelist(0) | int or int[] | No | null | Either single int or array of ints listing dimension IDs the tree may generate in. If null, may generate in any dimension |
-| addSapling() |  | No | null | Calling this function will add a sapling with the same name provided to createTree. Users must provide their own texture |
+| addSapling() |  | No | null | Calling this function will add a sapling with the same name provided to createTree. Users must provide their own texture. [More Info](https://github.com/superfluke/treetweaker/wiki/Adding-Saplings) |
 
 ## Examples
 ### Remember to import
