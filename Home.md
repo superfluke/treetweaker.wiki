@@ -1,11 +1,12 @@
 Welcome to the treetweaker wiki!
 ## Basic Script Structure
 ```
+#loader preinit
 import mods.treetweaker.TreeFactory;
 
 var newtree = TreeFactory.createTree("fluke_tree"); //create a new tree named 'fluke_tree'
 newtree.setTreeType("SPRUCE"); //set which type of tree shape to generate as
-newtree.setLog("minecraft:wool:3"); //set optional fields such what log and leaf blocks to use
+newtree.setLog("minecraft:wool:3"); //set optional fields such as what log and leaf blocks to use
 newtree.setLeaf("minecraft:melon_block"); //blocks are passed in as a string with optional metadata
 newtree.register(); //register tree to add to worldgen
 ```
@@ -14,8 +15,8 @@ newtree.register(); //register tree to add to worldgen
 
 | Field | Type | Required | Default Value | Notes |
 | --- | --- | --- | --- | --- |
-| createTree("name") | String | Yes |   |  Name used to identify tree in error logs |
-| setTreeType("OAK") | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, LARGE_CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA, RED_MUSHROOM, BROWN_MUSHROOM, BRAIDED, PALM |
+| createTree("name") | String | Yes |   |  Name used to identify tree in error logs and sapling naming. Should be all lowercase |
+| setTreeType("OAK") | String | Yes | OAK | Tree shape to use. Valid types: OAK, LARGE_OAK, JUNGLE, CANOPY, LARGE_CANOPY, PINE, LARGE_PINE, SPRUCE, LARGE_SPRUCE, ACACIA, RED_MUSHROOM, BROWN_MUSHROOM, BRAIDED, PALM, WILLOW |
 | setLog("minecraft:log") | String | No | minecraft:log | The block the trunk of the tree is made of |
 | setLeaf("minecraft:leaves") | String | No | minecraft:leaves | The block the tree leaves are made of |
 | setMinHeight(5) | int | No | 5 | The minimum height of the tree |
@@ -27,11 +28,13 @@ newtree.register(); //register tree to add to worldgen
 | setGenBiomeByTag("HOT") | String | No | null | Biome tag tree can generate in (HOT, SWAMP, SNOWY...), ignoring typical biome tree rules . Will not function unless spawnBiome is null. |
 | setBaseBlock("minecraft:dirt") | String | No | null | What block the tree should generate on top of. If not set, will default to blocks valid for vanilla trees (grass, dirt, farmland) |
 | setDimWhitelist(0) | int or int[] | No | null | Either single int or array of ints listing dimension IDs the tree may generate in. If null, may generate in any dimension |
+| addSapling() |  | No | null | Calling this function will add a sapling with the same name provided to createTree. Users must provide their own texture |
 
 ## Examples
 ### Remember to import
-The first line of your tree script should contain the import line
+The first lines of your tree script should contain the loader and import lines
 ```
+#loader preinit
 import mods.treetweaker.TreeFactory;
 ```
 
@@ -159,7 +162,7 @@ clustertree.register();
 ```
 //Due to the sheer size of this lad, it can be slow to generate
 //Don't over use very tall versions of this
-var helix = TreeFactory.createTree("swirlyTree");
+var helix = TreeFactory.createTree("swirlytree");
 helix.setTreeType("BRAIDED");
 helix.setLog("minecraft:log:1");
 helix.setLeaf("minecraft:leaves:3");
@@ -195,3 +198,16 @@ tallcanopy.setExtraHeight(6);
 tallcanopy.register();
 ```
 ![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/largecanopy.png)
+
+***
+
+```
+var willo = TreeFactory.createTree("willo");
+willo.setTreeType("WILLOW");
+willo.setLog("minecraft:log2:1");
+willo.setLeaf("minecraft:leaves2:1");
+willo.setMinHeight(4);
+willo.addSapling();
+willo.register();
+```
+![](https://github.com/superfluke/treetweaker/blob/master/wikiimages/willow.png)
